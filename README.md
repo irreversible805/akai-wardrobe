@@ -2,6 +2,8 @@
 
 住在 Windows 桌面上的学者桌宠阿楷：陪专注计时、监督摸鱼、按作息过日子、讲人物励志故事、十六种投喂——并且**一周七套素雅穿搭可按星期自动换，也能随手换**。
 
+开源仓库：<https://github.com/irreversible805/akai-wardrobe>（MIT License）。
+
 本工程是老「阿楷 · 学习搭子（akai-study-buddy）」的全功能移植版：台词、139 位人物故事、专注计时与寄语、分心监督与护盾、作息三餐、投喂、手机监督、踱步走远指路拟音、设置与战绩全部保留；视觉层从 31 段视频动画换成 **立绘变体 + 程序微动**，从而支持任意换装。
 
 换装架构 = **同角色成套立绘变体 + 程序微动**：每套衣服是同一角色、同一姿势的立绘（图生图锁脸锁姿势、只换衣服），分**站姿**与**坐书桌读书**两套场景图；呼吸 / 轻晃 / 点击回弹 / 交叉淡入由程序统一驱动，换装就是换图，不重做动作。
@@ -64,6 +66,14 @@ npx electron . --demo=<场景>           # 演示场景（idle/dock/desk/warn/sl
 
 `--shot` / `--demo` 均使用临时 userData，不会动真实存档。
 
+打包：
+
+```bash
+npm run package                        # @electron/packager 产出 release/akai-wardrobe-win32-x64（AkaiWardrobe.exe，内含 focus-helper 与手机 APK）
+```
+
+免安装 zip：`release/akai-wardrobe-v0.1.0-win-x64.zip`，解压后直接运行 `AkaiWardrobe.exe`，无需安装。
+
 ## 目录
 
 ```
@@ -89,9 +99,12 @@ assets/raw/desks/*.png                ImageGen 原始绿幕坐姿书桌场景（
 scripts/process-standees.js           站姿绿幕抠像 + 归一化
 scripts/process-desks.js              坐姿书桌绿幕抠像（台灯暖光还原）+ 固定裁切对齐
 scripts/contact-sheet.js              站姿与坐姿对比图
+scripts/package.js                    打包（@electron/packager → release/）
+build/icon.ico                        应用图标（由 icon.png 多尺寸合成）
 phone-app/build/xiaoq-phone.apk       手机端「阿楷专注」（沿用老版安装包）
 shots/                                截图
 test/                                 单测（98 项）
+LICENSE                               MIT
 ```
 
 存档：`%APPDATA%\阿楷衣橱\buddy-state.json`（设置、作息、战绩、窗口位置，以及 `ui.wardrobe` 换装状态）。
