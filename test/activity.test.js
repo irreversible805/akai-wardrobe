@@ -145,6 +145,8 @@ test('outfit standees: all seven wardrobe outfits are present', () => {
     assert.ok(fs.existsSync(file), `missing standee ${outfit.id}.png`);
     const deskFile = path.join(root, 'src', 'renderer', 'assets', 'outfits', `${outfit.id}-desk.png`);
     assert.ok(fs.existsSync(deskFile), `missing desk scene ${outfit.id}-desk.png`);
+    const eatFile = path.join(root, 'src', 'renderer', 'assets', 'outfits', `${outfit.id}-eatBowl.png`);
+    assert.ok(fs.existsSync(eatFile), `missing eat scene ${outfit.id}-eatBowl.png`);
   }
 });
 

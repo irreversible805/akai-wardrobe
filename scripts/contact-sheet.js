@@ -1,11 +1,12 @@
 'use strict';
 
 // 把七套立绘拼成横排对比图（无文字），用于检查比例、配色与边缘抠像质量。
-// 同时产出坐姿书桌场景对比图 shots/desks-sheet.png。
+// 同时产出坐姿书桌场景对比图 shots/desks-sheet.png，以及已有进食场景的 shots/eats-<clip>-sheet.png。
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 const { OUTFITS } = require('../src/wardrobe');
+const { FOOD_CLIPS } = require('../src/rhythm');
 
 const ROOT = path.join(__dirname, '..');
 const SRC_DIR = path.join(ROOT, 'src', 'renderer', 'assets', 'outfits');
@@ -60,6 +61,29 @@ async function main() {
       .png()
       .toFile(OUT_DESK);
     console.log('wrote', OUT_DESK);
+  }
+  for (const clip of FOOD_CLIPS) {
+    const eatLayers = [];
+    for (let i = 0; i < OUTFITS.length; i += 1) {
+      const file = path.join(SRC_DIR, `${OUTFITS[i].id}-${clip}.png`);
+      if (!fs.existsSync(file)) continue;
+      const img = await sharp(file).resize({ height: DESK_IMG, fit: 'inside' }).png().toBuffer({ resolveWithObject: true });
+      eatLayers.push({
+        input: img.data,
+        left: i * DESK_CELL + Math.round((DESK_CELL - img.info.width) / 2),
+        top: DESK_CELL - img.info.height - 12,
+      });
+    }
+    if (!eatLayers.length) continue;
+    const out = path.join(ROOT, 'shots', `eats-${clip}-sheet.png`);
+    await sharp({
+      create: { width: DESK_CELL * OUTFITS.length, height: DESK_CELL, channels: 4, background: BG },
+    })
+      .composite(eatLayers)
+      .png()
+      .toFile(out);
+    console.log('wrote', out);
+    if (eatLayers.length < OUTFITS.length) console.warn(`eats ${clip}: ${eatLayers.length}/${OUTFITS.length} outfits present`);
   }
 }
 

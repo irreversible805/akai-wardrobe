@@ -113,6 +113,8 @@
   let outfitId = null;
   let poseKey = null;
   const DESK_MOODS = ['deskRead', 'eyeMassage'];
+  const EAT_SCENE_MOODS = new Set([...DRINK_MOODS, ...EAT_MOODS]);
+  const eatReady = new Map();
 
   function swapImage(src) {
     const nextId = activeImg === 'a' ? 'b' : 'a';
@@ -134,16 +136,33 @@
     setTimeout(reveal, 420);
   }
 
-  // 立绘按「穿搭 + 场景」选图（交叉淡入）：平时站姿；专注读书 / 捏睛明穴换坐书桌场景。
-  // 心情本身只驱动 data-mood 微动与拟音。
+  // 立绘按「穿搭 + 场景」选图（交叉淡入）：平时站姿；专注读书 / 捏睛明穴换坐书桌场景；
+  // 进食/饮水在该食物的坐姿场景图存在时切过去，缺图就退回站姿（探测结果按 穿搭|mood 缓存）。
   function applyPose() {
     if (!outfitId) return;
-    const scene = DESK_MOODS.includes(currentMood) ? 'desk' : 'stand';
-    const key = `${outfitId}|${scene}`;
+    let scene = 'stand';
+    if (DESK_MOODS.includes(currentMood)) scene = 'desk';
+    else if (EAT_SCENE_MOODS.has(currentMood)) {
+      const readyKey = `${outfitId}|${currentMood}`;
+      if (eatReady.get(readyKey) === true) scene = 'eat';
+      else if (!eatReady.has(readyKey)) {
+        const id = outfitId;
+        const mood = currentMood;
+        const probe = new Image();
+        probe.onload = () => {
+          eatReady.set(readyKey, true);
+          if (outfitId === id && currentMood === mood) applyPose();
+        };
+        probe.onerror = () => { eatReady.set(readyKey, false); };
+        probe.src = `${OUTFIT_BASE}${id}-${mood}.png`;
+      }
+    }
+    const key = scene === 'eat' ? `${outfitId}|eat|${currentMood}` : `${outfitId}|${scene}`;
     if (key === poseKey) return;
     poseKey = key;
     petWrap.dataset.scene = scene;
-    swapImage(scene === 'desk' ? `${OUTFIT_BASE}${outfitId}-desk.png` : `${OUTFIT_BASE}${outfitId}.png`);
+    if (scene === 'eat') swapImage(`${OUTFIT_BASE}${outfitId}-${currentMood}.png`);
+    else swapImage(scene === 'desk' ? `${OUTFIT_BASE}${outfitId}-desk.png` : `${OUTFIT_BASE}${outfitId}.png`);
   }
 
   function setOutfit(id) {

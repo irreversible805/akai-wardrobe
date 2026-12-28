@@ -3047,6 +3047,21 @@ async function runShots() {
   uiState.wardrobe = wardrobeState;
   lastDayKey = wardrobe.dayKey(new Date());
 
+  runDemo('feed:noodles');
+  await wait(900);
+  await snapMain('pet-eat.png');
+  for (const o of wardrobe.OUTFITS) {
+    wardrobeState = wardrobe.wear(wardrobeState, o.id);
+    uiState.wardrobe = wardrobeState;
+    demoHoldBubble('eatBowl', '换一件，也算换一份心情。');
+    broadcastState(true);
+    await wait(520);
+    await snapMain(`eat-${o.id}.png`);
+  }
+  wardrobeState = wardrobe.normalizeState({ mode: 'weekly' });
+  uiState.wardrobe = wardrobeState;
+  lastDayKey = wardrobe.dayKey(new Date());
+
   runDemo('warn');
   await wait(700);
   await snapMain('pet-warn.png');

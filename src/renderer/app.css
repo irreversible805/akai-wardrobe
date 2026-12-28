@@ -157,15 +157,28 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 }
 .pet-img.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 .pet-wrap[data-mood="sleep"] .pet-breathe { animation: breathe 7s ease-in-out infinite; }
-.pet-wrap[data-scene="desk"] .pet-img { width: 418px; height: auto; }
-.pet-wrap[data-scene="desk"] .pet-shadow { display: none; }
+.pet-wrap[data-scene="desk"] .pet-img,
+.pet-wrap[data-scene="eat"] .pet-img { width: 418px; height: auto; }
+.pet-wrap[data-scene="desk"] .pet-shadow,
+.pet-wrap[data-scene="eat"] .pet-shadow { display: none; }
 .pet-wrap[data-scene="desk"] .pet-breathe {
   transform-origin: 50% 100%;
   animation: deskBreathe 6.2s ease-in-out infinite;
 }
+.pet-wrap[data-scene="eat"] .pet-breathe {
+  transform-origin: 50% 100%;
+  animation: eatChew 2.6s ease-in-out infinite;
+}
 @keyframes deskBreathe {
   0%, 100% { transform: scale(1) scaleX(var(--flip, 1)); }
   50% { transform: scale(1.008) scaleX(var(--flip, 1)); }
+}
+@keyframes eatChew {
+  0%, 100% { transform: translateY(0) scale(1) scaleX(var(--flip, 1)); }
+  12% { transform: translateY(-1.8px) scale(1.004) scaleX(var(--flip, 1)); }
+  24% { transform: translateY(0) scale(1) scaleX(var(--flip, 1)); }
+  36% { transform: translateY(-1.8px) scale(1.004) scaleX(var(--flip, 1)); }
+  48%, 100% { transform: translateY(0) scale(1) scaleX(var(--flip, 1)); }
 }
 
 @keyframes breathe {

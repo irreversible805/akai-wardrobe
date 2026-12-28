@@ -204,7 +204,11 @@ async function main() {
   if (missing.length) console.warn('missing desk scene:', missing.map((o) => o.id).join(', '));
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { keyGreen, normalize, GLOW_BOX, CANVAS_W, CANVAS_H, OUT_DIR };
