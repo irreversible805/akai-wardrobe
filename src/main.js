@@ -3074,6 +3074,10 @@ async function runShots() {
   await wait(900);
   await snapMain('pet-bio.png');
 
+  runDemo('far');
+  await wait(700);
+  await snapMain('pet-far.png');
+
   for (const [scenario, file] of [
     ['setup', 'sheet-setup.png'],
     ['stats', 'sheet-stats.png'],

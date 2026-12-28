@@ -83,7 +83,7 @@ const ROAM_DEFAULTS = {
 // Scaling happens around the bottom-center anchor, so the feet stay put.
 const PET_BOX = { left: 69, top: 96, width: 292, height: 526 };
 const PET_ANCHOR = { x: PET_BOX.left + PET_BOX.width / 2, y: PET_BOX.top + PET_BOX.height };
-const FAR_DEFAULTS = { scale: 0.56, minScale: 0.45, maxScale: 0.68, coverageRatio: 0.62, sameCornerRadius: 60 };
+const FAR_DEFAULTS = { scale: 0.42, minScale: 0.32, maxScale: 0.52, coverageRatio: 0.62, sameCornerRadius: 60 };
 const STROLL_MIN_MOVE = 220;
 
 function petFootprint(scale = 1) {

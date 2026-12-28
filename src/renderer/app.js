@@ -1320,7 +1320,7 @@
   function applyMotion(motion) {
     if (!motion) return;
     const rawScale = Number(motion.scale);
-    const scale = Number.isFinite(rawScale) && rawScale > 0 ? Math.min(1, Math.max(0.35, rawScale)) : 1;
+    const scale = Number.isFinite(rawScale) && rawScale > 0 ? Math.min(1, Math.max(0.28, rawScale)) : 1;
     const facing = motion.facing === 'left' ? 'left' : 'right';
     const walking = Boolean(motion.walking);
     const far = Boolean(motion.far);
