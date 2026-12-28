@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>阿楷 · 衣橱</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app" data-phase="idle">
+    <div id="bubble" class="bubble" data-interactive title="点一下，听阿楷说句话">
+      <div class="bubble-name">阿楷</div>
+      <div class="bubble-text" id="bubble-text"></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="pet-wrap" id="pet-wrap" data-interactive data-mood="idle" title="点手：指个新位置 · 点一下：说话 · 双击：唤出工具栏 · 按住拖动">
+        <div class="pet-shadow"></div>
+        <div class="pet-breathe">
+          <img id="pet-img-a" class="pet-img show" alt="阿楷" draggable="false">
+          <img id="pet-img-b" class="pet-img" alt="" draggable="false">
+        </div>
+      </div>
+    </div>
+
+    <div class="quiet-chip" id="quiet-chip" hidden>监督已暂停</div>
+
+    <div class="dock" id="dock" data-interactive>
+      <div class="dock-progress" id="dock-progress" hidden><i id="dock-progress-fill"></i></div>
+      <div class="drag-handle" id="drag-handle" title="按住拖动阿楷">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="dock-main" id="dock-main"></div>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-wrap" hidden data-interactive>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+        <div class="sheet-head">
+          <div class="sheet-title" id="sheet-title"></div>
+          <button class="sheet-close" id="sheet-close" type="button" title="关闭" aria-label="关闭">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="sheet-body"></div>
+        <div class="sheet-foot" id="sheet-foot" hidden></div>
+      </div>
+    </div>
+
+    <div class="modal-wrap" id="modal-wrap" hidden>
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-text" id="modal-text"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="modal-cancel" type="button">继续专注</button>
+          <button class="btn btn-danger" id="modal-confirm" type="button">结束本轮</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fake-cursor" id="fake-cursor" hidden aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 2.5l14.6 8.5-6.5 1.4 3.5 6.6-2.7 1.4-3.5-6.7L4 17.6z"/></svg>
+    </div>
+  </div>
+  <script src="qrcode.js"></script>
+  <script src="hotspots.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "akai-wardrobe",
+  "productName": "阿楷衣橱",
+  "version": "0.1.0",
+  "description": "阿楷 · 衣橱：可换装的学者桌宠，一周七套素雅穿搭",
+  "license": "MIT",
+  "author": "irreversible805",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/irreversible805/akai-wardrobe.git"
+  },
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "standees": "node scripts/process-standees.js",
+    "desks": "node scripts/process-desks.js",
+    "sheet": "node scripts/contact-sheet.js",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^19.1.1",
+    "electron": "^45.8.2",
+    "sharp": "^0.35.0"
+  }
+}

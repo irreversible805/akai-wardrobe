@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+
+# 打包产物（用 npm run package 生成）
+release/
+dist/
+
+# 手机端签名密钥（仓库只带成品 APK，不带动密钥）
+phone-app/*.keystore
+
+# 原始与中间素材（体积大，可用 AI 工具重新生成，入库的只有处理后的成品）
+/assets/
+vibe_images/
+vibe_videos/
+
+# 截图与临时物
+shots/
+*.log
+.tmp-*
+
+# 系统与日志杂项
+Thumbs.db
+Desktop.ini
+.DS_Store

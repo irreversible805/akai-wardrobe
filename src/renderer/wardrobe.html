@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>阿楷的衣橱</title>
+  <link rel="stylesheet" href="wardrobe.css">
+</head>
+<body>
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="head-left">
+        <div class="sheet-title">阿楷的衣橱</div>
+        <div class="sheet-sub">一周七套素雅穿搭 · 按星期轮换</div>
+      </div>
+      <div class="head-right">
+        <label class="auto-switch" title="打开后，每天按星期自动换一套">
+          <span class="auto-label">按星期自动换装</span>
+          <input type="checkbox" id="auto-toggle">
+          <span class="switch-ui"></span>
+        </label>
+        <button class="close-btn" id="close-btn" type="button" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="sheet-foot" id="foot"></div>
+  </div>
+  <script src="wardrobe.js"></script>
+</body>
+</html>

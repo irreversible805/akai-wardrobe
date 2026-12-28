@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>阿楷的摸鱼警报</title>
+  <link rel="stylesheet" href="shield.css">
+</head>
+<body>
+  <div class="shield" id="shield">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">Q</span>
+        <span class="brand-name">阿楷 · 学习搭子</span>
+        <span class="brand-sub">专注护盾</span>
+      </div>
+      <div class="mode-chip" id="mode-chip">严格护盾</div>
+    </header>
+
+    <main class="main">
+      <div class="sprite-zone">
+        <img id="shield-pet" src="assets/outfits/trench-cream.png" alt="阿楷" draggable="false">
+        <div class="sprite-caption">书还翻在原处，眼镜也戴着。</div>
+      </div>
+
+      <section class="panel">
+        <div class="eyebrow"><span class="eyebrow-line"></span>分心提醒</div>
+        <h1 class="headline">先回来。<br><span>把这一轮走完。</span></h1>
+        <p class="quote" id="quote">先不必急着去看别的。把这一轮走完，书还翻在原处。</p>
+
+        <div class="reason-card">
+          <div class="reason-row">
+            <span class="reason-label">检测到</span>
+            <span class="reason-text" id="reason-text"></span>
+          </div>
+          <div class="reason-title" id="reason-title"></div>
+        </div>
+
+        <div class="session-card">
+          <div class="session-top">
+            <span class="session-task" id="session-task"></span>
+            <span class="session-mode" id="session-mode"></span>
+          </div>
+          <div class="session-progress"><i id="session-progress-fill"></i></div>
+          <div class="count-row">
+            <div class="count-block">
+              <div class="count-label">本轮剩余</div>
+              <div class="count-time" id="count-time">--:--</div>
+            </div>
+            <div class="count-meta" id="count-meta"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="btn-return" type="button">
+            <span id="btn-return-label">回到书桌，继续专注</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn ghost" id="btn-abandon" type="button">结束这一轮</button>
+        </div>
+        <div class="hint" id="hint">娱乐窗口已经关掉了。书还翻在原处，回来接着读。</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>阿楷会在旁边把这一页看完</span>
+      <span class="footer-dot"></span>
+      <span>时间还在走，不差这一会儿</span>
+    </footer>
+  </div>
+  <script src="shield.js"></script>
+</body>
+</html>
