@@ -20,6 +20,7 @@
     "rig": "node scripts/process-rig.js",
     "eat-rig": "node scripts/process-eat-rig.js",
     "sheet": "node scripts/contact-sheet.js",
+    "readme-images": "node scripts/build-readme-images.js",
     "package": "node scripts/package.js"
   },
   "devDependencies": {
