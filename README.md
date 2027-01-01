@@ -2,6 +2,7 @@
   <img src="docs/images/banner.png" alt="阿楷 · 衣橱 —— 一周七套素雅穿搭的学者桌宠" width="100%">
 
   <p>
+    <a href="https://github.com/irreversible805/akai-study-buddy/releases/latest"><img src="https://img.shields.io/badge/%E6%8E%A8%E8%8D%90%E4%B8%8B%E8%BD%BD-%E9%98%BF%E6%A5%B7%C2%B7%E5%AD%A6%E4%B9%A0%E6%90%AD%E5%AD%90-b2442c.svg" alt="推荐下载 · 阿楷 · 学习搭子"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5c8a5c.svg" alt="MIT License"></a>
     <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-4a7fb5.svg" alt="Windows 10/11 x64">
     <a href="https://www.electronjs.org/"><img src="https://img.shields.io/badge/Electron-45-47848F.svg?logo=electron&logoColor=white" alt="Electron 45"></a>
@@ -11,6 +12,10 @@
   </p>
 </div>
 
+> [!TIP]
+> **想找完整版？** 主力项目是 **[阿楷 · 学习搭子（akai-study-buddy）](https://github.com/irreversible805/akai-study-buddy)**：31 段视频动画（专注书桌读书、捏睛明穴、十六样吃喝各有专属动画）、手机锁屏监督、139 位人物故事 —— [点此直接下载免安装版](https://github.com/irreversible805/akai-study-buddy/releases/latest)。
+> 本仓库「衣橱」是同一位阿楷的**换装实验版**（七套穿搭 + 部分骨骼剪纸动画），视觉层还在完善中：想要完整体验请下载学习搭子，喜欢换装再来玩衣橱。
+
 <p align="center">
   <img src="docs/images/bubbles/hello.png" alt="阿楷：衣裳换了，人还是这个人，书照旧读。">
 </p>
@@ -18,8 +23,8 @@
 阿楷陪你专注计时、监督摸鱼、按作息过日子、讲 139 位人物的励志故事、十六种投喂。视觉层是**同一角色的成套立绘变体 + 程序微动**：换装就是换图，所以能一周七天换七套素雅穿搭；另有两段**骨骼剪纸**小动作（伸懒腰、挑面）。全部离线运行，没有账号、遥测或外部服务器。
 
 - 开源仓库：<https://github.com/irreversible805/akai-wardrobe>（MIT License）
-- 姊妹项目：[阿楷 · 学习搭子（akai-study-buddy）](https://github.com/irreversible805/akai-study-buddy) —— 老版阿楷，31 段视频动画 + 手机监督 App
-- 本工程是老「阿楷 · 学习搭子」的全功能移植版：台词、139 位人物故事、专注计时与寄语、分心监督与护盾、作息三餐、投喂、手机监督、踱步走远指路拟音、设置与战绩全部保留；视觉层从 31 段视频动画换成 **立绘变体 + 程序微动**，从而支持任意换装。
+- 主力完整版：[阿楷 · 学习搭子（akai-study-buddy）](https://github.com/irreversible805/akai-study-buddy) —— 31 段视频动画 + 手机专注监督 App；**想要完整体验请下载它**，本仓库是它的换装实验版
+- 本工程是同一角色的换装实验版：台词、139 位人物故事、专注计时与寄语、分心监督与护盾、作息三餐、投喂、手机监督、踱步走远指路拟音、设置与战绩全部保留；视觉层从 31 段视频动画换成 **立绘变体 + 程序微动**，从而支持任意换装。视觉层仍在完善中：伸懒腰七套齐全，进食挑面目前只有试点一套，其余仍是静帧 + 进食微动。
 
 <p align="center">
   <sub>
@@ -76,7 +81,7 @@
 
 <h3 align="center"><a name="与视频动画版的差异"></a><img src="docs/images/titles/diff.png" alt="与视频动画版的差异"></h3>
 
-老版专注读书 / 吃饭 / 睡觉 / 捏睛明穴等是独立视频片段；移植版保留**坐姿书桌场景**，并用**骨骼剪纸**补上两个大动作：
+[阿楷 · 学习搭子](https://github.com/irreversible805/akai-study-buddy) 里的专注读书 / 吃饭 / 睡觉 / 捏睛明穴等是独立视频片段；本版保留**坐姿书桌场景**，并用**骨骼剪纸**补上两个大动作：
 
 - **专注读书与捏睛明穴**：换成「坐在书桌前读书」的坐姿立绘（七套各一张 `<id>-desk.png`，暖罩台灯 + 兰花 + 书堆 + 马克杯，固定裁切统一对齐，换装时书桌不跳动，底边锚定微缩放），并配气泡文字与拟音。
 - **进食 / 饮水**：换成「坐在书桌前吃这份食物」的坐姿场景（`<id>-<食物clip>.png`，同一套书桌与裁切，配进食微动；十六样吃喝全部备齐，缺图时自动回退站姿）。
@@ -119,11 +124,14 @@
 
 <h2 align="center"><a name="下载与运行"></a><img src="docs/images/titles/download.png" alt="下载与运行"></h2>
 
+> [!TIP]
+> 想要完整版？请前往主力项目 [阿楷 · 学习搭子](https://github.com/irreversible805/akai-study-buddy/releases/latest) 下载免安装版（31 段视频动画、手机专注监督）；下面这一份下载的是**衣橱换装版**。
+
 <p align="center">
   <img src="docs/images/bubbles/download.png" alt="下载小贴士：解压就能用，不必安装 Node.js。">
 </p>
 
-<h3 align="center"><a name="直接下载推荐"></a><img src="docs/images/titles/sub-direct.png" alt="直接下载（推荐）"></h3>
+<h3 align="center"><a name="直接下载推荐"></a><img src="docs/images/titles/sub-direct.png" alt="直接下载 · 衣橱版"></h3>
 
 不用装 Node.js，也不用 `npm install`：
 

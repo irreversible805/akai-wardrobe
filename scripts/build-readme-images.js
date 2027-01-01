@@ -286,7 +286,7 @@ const TITLES = {
   'tree.png': { text: '目录', eyebrow: 'STRUCTURE' },
   'fashion.png': { text: '加一套新衣服', eyebrow: 'ADD AN OUTFIT' },
   'license.png': { text: '声明与许可', eyebrow: 'LICENSE' },
-  'sub-direct.png': { text: '直接下载（推荐）', size: 29, h: 64, ls: 5, padX: 38, sub: true, dots: false },
+  'sub-direct.png': { text: '直接下载 · 衣橱版', size: 29, h: 64, ls: 5, padX: 38, sub: true, dots: false },
   'sub-source.png': { text: '从源码跑起来', size: 29, h: 64, ls: 5, padX: 38, sub: true, dots: false },
 };
 
