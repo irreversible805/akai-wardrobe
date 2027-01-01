@@ -32,6 +32,10 @@
   const rigBase = $('rig-base');
   const rigArmL = $('rig-arm-l');
   const rigArmR = $('rig-arm-r');
+  const eatRig = $('eat-rig');
+  const eatRigBase = $('eat-rig-base');
+  const eatRigArm = $('eat-rig-arm');
+  const eatRigNoodles = $('eat-rig-noodles');
 
   const OUTFIT_BASE = 'assets/outfits/';
   const DRINK_MOODS = ['drink', 'drinkWater', 'drinkTea', 'drinkCocoa'];
@@ -164,6 +168,10 @@
       }
     }
     const rig = currentMood === 'stretch' ? rigConfigFor() : null;
+    const eatRigCfg = scene === 'eat' ? eatRigConfigFor() : null;
+    // 幂等启停：同一 穿搭|mood 已在播就不重头再来（避免每次状态广播重置循环），没在播就起
+    if (!eatRigCfg) stopEatRig();
+    else if (!eatRigRun || eatRigRun.key !== `${outfitId}|${currentMood}`) startEatRig(eatRigCfg);
     const key = scene === 'eat' ? `${outfitId}|eat|${currentMood}` : `${outfitId}|${scene}${rig ? '|rig' : ''}`;
     if (key === poseKey) return;
     poseKey = key;
@@ -298,6 +306,71 @@
     petWrap.classList.add('rig-on');
     document.body.classList.add('rig-on');
     applyRigPose(window.AkaiRig.stretchPose(Number(tMs) || 0, outfitId));
+    return true;
+  };
+
+  // ---------- 骨骼剪纸：进食挑面循环（eat-rig.js + 三图层：base / arm / noodles） ----------
+  let eatRigLoadedKey = null;
+  let eatRigRun = null;
+
+  function eatRigConfigFor() {
+    if (!outfitId || !window.AkaiEatRig || !window.AkaiEatRig.EAT_RIGS) return null;
+    return window.AkaiEatRig.EAT_RIGS[`${outfitId}|${currentMood}`] || null;
+  }
+
+  function prepareEatRig(cfg) {
+    const key = `${outfitId}|${currentMood}`;
+    if (eatRigLoadedKey === key) return;
+    eatRigLoadedKey = key;
+    const k = cfg.cssW / cfg.canvas.w;
+    eatRig.style.width = `${cfg.cssW}px`;
+    eatRig.style.height = `${(cfg.canvas.h * k).toFixed(2)}px`;
+    eatRigBase.src = cfg.parts.base;
+    eatRigArm.src = cfg.parts.arm;
+    eatRigNoodles.src = cfg.parts.noodles;
+    eatRigArm.style.transformOrigin = `${(cfg.arm.pivot.x * k).toFixed(2)}px ${(cfg.arm.pivot.y * k).toFixed(2)}px`;
+    eatRigNoodles.style.transformOrigin = `${(cfg.noodles.anchor.x * k).toFixed(2)}px ${(cfg.noodles.anchor.y * k).toFixed(2)}px`;
+  }
+
+  function applyEatPose(pose, cfg) {
+    const k = cfg.cssW / cfg.canvas.w;
+    eatRig.style.transform = `translateX(-50%) translateY(${(pose.bobY * k).toFixed(2)}px)`;
+    eatRigArm.style.transform = `rotate(${pose.armDeg.toFixed(3)}deg)`;
+    eatRigNoodles.style.transform = `translate(${(pose.noodleDx * k).toFixed(2)}px, ${(pose.noodleDy * k).toFixed(2)}px) rotate(${pose.noodleDeg.toFixed(3)}deg) scaleY(${pose.noodleScaleY.toFixed(4)})`;
+  }
+
+  function stopEatRig() {
+    if (eatRigRun) cancelAnimationFrame(eatRigRun.raf);
+    eatRigRun = null;
+    petWrap.classList.remove('eat-rig-on');
+  }
+
+  function startEatRig(cfg) {
+    prepareEatRig(cfg);
+    if (eatRigRun) cancelAnimationFrame(eatRigRun.raf);
+    const rigKey = `${outfitId}|${currentMood}`;
+    const run = { raf: 0, start: performance.now(), key: rigKey };
+    eatRigRun = run;
+    petWrap.classList.add('eat-rig-on');
+    applyEatPose(window.AkaiEatRig.eatPose(0, rigKey), cfg);
+    const tick = (now) => {
+      if (eatRigRun !== run) return;
+      const t = (now - run.start) % cfg.cycleMs;
+      applyEatPose(window.AkaiEatRig.eatPose(t, run.key), cfg);
+      run.raf = requestAnimationFrame(tick);
+    };
+    run.raf = requestAnimationFrame(tick);
+  }
+
+  // 截图/调试：把挑面循环定格在时间线 tMs 毫秒（--shot 流程调用；正常播放时不使用）
+  window.__eatRigPreview = (tMs) => {
+    const cfg = eatRigConfigFor();
+    if (!cfg || !window.AkaiEatRig) return false;
+    prepareEatRig(cfg);
+    if (eatRigRun) cancelAnimationFrame(eatRigRun.raf);
+    eatRigRun = null;
+    petWrap.classList.add('eat-rig-on');
+    applyEatPose(window.AkaiEatRig.eatPose(Number(tMs) || 0, `${outfitId}|${currentMood}`), cfg);
     return true;
   };
 

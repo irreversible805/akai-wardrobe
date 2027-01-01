@@ -3062,6 +3062,40 @@ async function runShots() {
   uiState.wardrobe = wardrobeState;
   lastDayKey = wardrobe.dayKey(new Date());
 
+  // 进食骨骼剪纸（eatBowl × shirt-ivory）：重开一轮进食，定格挑面循环关键帧 + 实时播放冒烟
+  wardrobeState = wardrobe.wear(wardrobeState, 'shirt-ivory');
+  uiState.wardrobe = wardrobeState;
+  runDemo('feed:noodles');
+  await wait(760);
+  await snapMain('eatrig-bowl-live.png');
+  for (const [ms, file] of [
+    [0, 'eatrig-bowl-00-rest'],
+    [420, 'eatrig-bowl-04-lift'],
+    [720, 'eatrig-bowl-07-up'],
+    [1060, 'eatrig-bowl-11-pull'],
+    [1450, 'eatrig-bowl-15-shake'],
+    [1850, 'eatrig-bowl-18-hold'],
+    [2080, 'eatrig-bowl-21-fall'],
+  ]) {
+    await mainWindow.webContents.executeJavaScript(`window.__eatRigPreview(${ms})`).catch(() => {});
+    await wait(240);
+    await snapMain(`${file}.png`);
+  }
+  const eatProbe = "(() => { const w = document.getElementById('pet-wrap'); const r = document.getElementById('eat-rig'); const a = document.getElementById('eat-rig-arm'); const n = document.getElementById('eat-rig-noodles'); return { on: w.classList.contains('eat-rig-on'), scene: w.dataset.scene, w: r.style.width, h: r.style.height, arm: a.style.transform, noodles: n.style.transform, rig: r.style.transform }; })()";
+  runDemo('feed:noodles');
+  await wait(700);
+  const eatP1 = await mainWindow.webContents.executeJavaScript(eatProbe).catch(() => null);
+  await wait(330);
+  const eatP2 = await mainWindow.webContents.executeJavaScript(eatProbe).catch(() => null);
+  console.log('eatrig live p1:', JSON.stringify(eatP1), 'p2:', JSON.stringify(eatP2));
+  runDemo('idle');
+  await wait(500);
+  const eatOff = await mainWindow.webContents.executeJavaScript(eatProbe).catch(() => null);
+  console.log('eatrig off:', JSON.stringify(eatOff));
+  wardrobeState = wardrobe.normalizeState({ mode: 'weekly' });
+  uiState.wardrobe = wardrobeState;
+  lastDayKey = wardrobe.dayKey(new Date());
+
   runDemo('warn');
   await wait(700);
   await snapMain('pet-warn.png');

@@ -209,6 +209,21 @@ body.rig-on .bubble { opacity: 0 !important; pointer-events: none; }
   36% { transform: translateY(-1.8px) scale(1.004) scaleX(var(--flip, 1)); }
   48%, 100% { transform: translateY(0) scale(1) scaleX(var(--flip, 1)); }
 }
+/* 进食骨骼剪纸（挑面循环，eat-rig.js 驱动；有该食物×穿搭的部件时才启用） */
+.eat-rig {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 10px rgba(40, 30, 20, 0.12));
+  will-change: opacity, transform;
+  transition: opacity 0.22s ease;
+}
+.pet-wrap.eat-rig-on .eat-rig { opacity: 1; }
+.pet-wrap.eat-rig-on .pet-breathe { animation: none; }
+.pet-wrap.eat-rig-on .pet-img { opacity: 0; transition: none; }
 
 @keyframes breathe {
   0%, 100% { transform: translateY(0) scaleX(var(--flip, 1)); }

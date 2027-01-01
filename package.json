@@ -18,6 +18,7 @@
     "desks": "node scripts/process-desks.js",
     "eats": "node scripts/process-eats.js",
     "rig": "node scripts/process-rig.js",
+    "eat-rig": "node scripts/process-eat-rig.js",
     "sheet": "node scripts/contact-sheet.js",
     "package": "node scripts/package.js"
   },
