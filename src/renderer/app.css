@@ -182,7 +182,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   will-change: transform;
 }
 .pet-wrap.rig-on .pet-breathe { animation: none; }
-.pet-wrap.rig-on .pet-img { opacity: calc(1 - var(--rig-op, 0)); transition: none; }
+.pet-wrap.rig-on .pet-img.show { opacity: calc(1 - var(--rig-op, 0)); transition: none; }
 /* 大动作期间先收起气泡（举手的区域正好在气泡后面），播完回来 */
 body.rig-on .bubble { opacity: 0 !important; pointer-events: none; }
 .pet-wrap[data-mood="sleep"] .pet-breathe { animation: breathe 7s ease-in-out infinite; }

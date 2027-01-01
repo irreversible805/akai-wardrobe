@@ -3081,6 +3081,12 @@ async function runShots() {
     await wait(240);
     await snapMain(`${file}.png`);
   }
+  // 挑面循环逐帧（README 动图用）：一周期 2600ms，每 100ms 定格一帧
+  for (let ms = 0; ms <= 2500; ms += 100) {
+    await mainWindow.webContents.executeJavaScript(`window.__eatRigPreview(${ms})`).catch(() => {});
+    await wait(80);
+    await snapMain(`eatseq-${String(ms).padStart(4, '0')}.png`);
+  }
   const eatProbe = "(() => { const w = document.getElementById('pet-wrap'); const r = document.getElementById('eat-rig'); const a = document.getElementById('eat-rig-arm'); const n = document.getElementById('eat-rig-noodles'); return { on: w.classList.contains('eat-rig-on'), scene: w.dataset.scene, w: r.style.width, h: r.style.height, arm: a.style.transform, noodles: n.style.transform, rig: r.style.transform }; })()";
   runDemo('feed:noodles');
   await wait(700);
@@ -3121,6 +3127,12 @@ async function runShots() {
     await mainWindow.webContents.executeJavaScript(`window.__rigPreview(${ms})`).catch(() => {});
     await wait(260);
     await snapMain(`${file}.png`);
+  }
+  // 伸懒腰逐帧（README 动图用）：一周期 3600ms，0..3500 每 90ms 定格一帧（末尾已淡回立绘）
+  for (let ms = 0; ms <= 3500; ms += 90) {
+    await mainWindow.webContents.executeJavaScript(`window.__rigPreview(${ms})`).catch(() => {});
+    await wait(80);
+    await snapMain(`rigseq-${String(ms).padStart(4, '0')}.png`);
   }
   for (const o of wardrobe.OUTFITS) {
     if (o.id === 'shirt-ivory') continue;
