@@ -163,7 +163,11 @@ async function main() {
   if (missing.length) console.warn('missing:', missing.map((o) => o.id).join(', '));
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { keyGreen, normalize, alphaBBox, TARGET_H, PAD };

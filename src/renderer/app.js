@@ -26,6 +26,12 @@
   const modalText = $('modal-text');
   const modalCancel = $('modal-cancel');
   const modalConfirm = $('modal-confirm');
+  const poseRig = $('pose-rig');
+  const rigSway = $('rig-sway');
+  const rigBody = $('rig-body');
+  const rigBase = $('rig-base');
+  const rigArmL = $('rig-arm-l');
+  const rigArmR = $('rig-arm-r');
 
   const OUTFIT_BASE = 'assets/outfits/';
   const DRINK_MOODS = ['drink', 'drinkWater', 'drinkTea', 'drinkCocoa'];
@@ -157,12 +163,15 @@
         probe.src = `${OUTFIT_BASE}${id}-${mood}.png`;
       }
     }
-    const key = scene === 'eat' ? `${outfitId}|eat|${currentMood}` : `${outfitId}|${scene}`;
+    const rig = currentMood === 'stretch' ? rigConfigFor() : null;
+    const key = scene === 'eat' ? `${outfitId}|eat|${currentMood}` : `${outfitId}|${scene}${rig ? '|rig' : ''}`;
     if (key === poseKey) return;
     poseKey = key;
     petWrap.dataset.scene = scene;
     if (scene === 'eat') swapImage(`${OUTFIT_BASE}${outfitId}-${currentMood}.png`);
     else swapImage(scene === 'desk' ? `${OUTFIT_BASE}${outfitId}-desk.png` : `${OUTFIT_BASE}${outfitId}.png`);
+    if (rig) startRig(rig);
+    else stopRig();
   }
 
   function setOutfit(id) {
@@ -195,6 +204,102 @@
     petWrap.dataset.mood = mood;
     petWrap.classList.remove('hand-hover');
   }
+
+  // ---------- 骨骼剪纸：伸懒腰（rig.js + 部件图） ----------
+  const RIG_REF_H = 784;   // 立绘归一化画布高（.pet-img 以 520 CSS px 显示）
+  const RIG_CSS_H = 520;
+  let rigLoadedKey = null;
+  let rigRun = null;
+
+  function rigConfigFor() {
+    if (!outfitId || !window.AkaiRig || !window.AkaiRig.RIGS) return null;
+    return window.AkaiRig.RIGS[outfitId] || null;
+  }
+
+  function prepareRig(cfg) {
+    if (rigLoadedKey === outfitId) return;
+    rigLoadedKey = outfitId;
+    rigBase.src = cfg.parts.base;
+    rigArmL.src = cfg.parts.armL;
+    rigArmR.src = cfg.parts.armR;
+    const s = RIG_CSS_H / RIG_REF_H;
+    poseRig.style.width = `${(cfg.canvas.w * s).toFixed(2)}px`;
+    poseRig.style.height = `${(cfg.canvas.h * s).toFixed(2)}px`;
+    rigSway.style.transformOrigin = `50% ${(cfg.feetY * s).toFixed(2)}px`;
+    rigBody.style.transformOrigin = `${((cfg.canvas.w / 2) * s).toFixed(2)}px ${(cfg.feetY * s).toFixed(2)}px`;
+    rigArmL.style.transformOrigin = `${(cfg.armL.pivot.x * s).toFixed(2)}px ${(cfg.armL.pivot.y * s).toFixed(2)}px`;
+    rigArmR.style.transformOrigin = `${(cfg.armR.pivot.x * s).toFixed(2)}px ${(cfg.armR.pivot.y * s).toFixed(2)}px`;
+  }
+
+  function applyRigPose(pose) {
+    poseRig.style.opacity = pose.opacity.toFixed(3);
+    petWrap.style.setProperty('--rig-op', pose.opacity.toFixed(3));
+    rigSway.style.transform = `rotate(${pose.swayDeg.toFixed(3)}deg)`;
+    rigBody.style.transform = `scaleY(${pose.bodyScaleY.toFixed(4)})`;
+    rigArmL.style.transform = `rotate(${pose.armLDeg.toFixed(2)}deg)`;
+    rigArmR.style.transform = `rotate(${pose.armRDeg.toFixed(2)}deg)`;
+  }
+
+  function stopRig() {
+    if (rigRun) cancelAnimationFrame(rigRun.raf);
+    rigRun = null;
+    petWrap.classList.remove('rig-on');
+    document.body.classList.remove('rig-on');
+    petWrap.style.removeProperty('--rig-op');
+    poseRig.style.opacity = '0';
+  }
+
+  function startRig(cfg) {
+    prepareRig(cfg);
+    if (rigRun) cancelAnimationFrame(rigRun.raf);
+    const run = { raf: 0, start: performance.now() };
+    rigRun = run;
+    const show = () => {
+      petWrap.classList.add('rig-on');
+      document.body.classList.add('rig-on');
+    };
+    const hide = () => {
+      petWrap.classList.remove('rig-on');
+      document.body.classList.remove('rig-on');
+      petWrap.style.removeProperty('--rig-op');
+      poseRig.style.opacity = '0';
+    };
+    show();
+    applyRigPose(window.AkaiRig.stretchPose(0, outfitId));
+    const tick = (now) => {
+      if (rigRun !== run) return;
+      const t = now - run.start;
+      if (t >= cfg.cycleMs) {
+        // 一周期结束交回立绘；真实流程此刻 mood 已换走（stopRig），
+        // 若 mood 仍是 stretch（--demo=stretch 停留 60s），隔 0.9s 再播一遍
+        if (t >= cfg.cycleMs + 900) {
+          run.start = now;
+          show();
+          applyRigPose(window.AkaiRig.stretchPose(0, outfitId));
+        } else if (petWrap.classList.contains('rig-on')) {
+          hide();
+        }
+        run.raf = requestAnimationFrame(tick);
+        return;
+      }
+      applyRigPose(window.AkaiRig.stretchPose(t, outfitId));
+      run.raf = requestAnimationFrame(tick);
+    };
+    run.raf = requestAnimationFrame(tick);
+  }
+
+  // 截图/调试：把伸懒腰定格在时间线 tMs 毫秒（--shot 流程调用；正常播放时不使用）
+  window.__rigPreview = (tMs) => {
+    const cfg = rigConfigFor();
+    if (!cfg || !window.AkaiRig) return false;
+    prepareRig(cfg);
+    if (rigRun) cancelAnimationFrame(rigRun.raf);
+    rigRun = null;
+    petWrap.classList.add('rig-on');
+    document.body.classList.add('rig-on');
+    applyRigPose(window.AkaiRig.stretchPose(Number(tMs) || 0, outfitId));
+    return true;
+  };
 
   // ---------- Physical foley (no musical chimes) ----------
   function getAudio() {

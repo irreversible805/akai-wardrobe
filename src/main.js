@@ -3070,6 +3070,61 @@ async function runShots() {
   await wait(600);
   await snapMain('pet-sleep.png');
 
+  // 伸懒腰骨骼剪纸：shirt-ivory 定格时间线关键帧逐个截图，其余各套各定格一张保持帧
+  wardrobeState = wardrobe.wear(wardrobeState, 'shirt-ivory');
+  uiState.wardrobe = wardrobeState;
+  runDemo('stretch');
+  await wait(600);
+  for (const [ms, file] of [
+    [0, 'rig-stretch-00-fadein'],
+    [70, 'rig-stretch-007-fade'],
+    [420, 'rig-stretch-04-raise'],
+    [1230, 'rig-stretch-12-push'],
+    [1800, 'rig-stretch-18-hold'],
+    [2700, 'rig-stretch-27-release'],
+    [2980, 'rig-stretch-30-fadeout'],
+  ]) {
+    await mainWindow.webContents.executeJavaScript(`window.__rigPreview(${ms})`).catch(() => {});
+    await wait(260);
+    await snapMain(`${file}.png`);
+  }
+  for (const o of wardrobe.OUTFITS) {
+    if (o.id === 'shirt-ivory') continue;
+    wardrobeState = wardrobe.wear(wardrobeState, o.id);
+    uiState.wardrobe = wardrobeState;
+    demoHoldBubble('stretch', '换一件，也算换一份心情。');
+    broadcastState(true);
+    await wait(400);
+    await mainWindow.webContents.executeJavaScript('window.__rigPreview(1800)').catch(() => {});
+    await wait(420);
+    await snapMain(`rig-outfit-${o.id}.png`);
+  }
+  wardrobeState = wardrobe.normalizeState({ mode: 'weekly' });
+  uiState.wardrobe = wardrobeState;
+  lastDayKey = wardrobe.dayKey(new Date());
+
+  // 实时播放冒烟：先回 idle 清掉定格（poseKey 才会变），再触发伸懒腰，采样中途与收尾；sweatshirt-mist 再跑一轮
+  const rigProbe = "(() => { const r = document.getElementById('pose-rig'); const a = document.getElementById('rig-arm-l'); return { on: document.getElementById('pet-wrap').classList.contains('rig-on'), op: r.style.opacity, w: r.style.width, h: r.style.height, arm: a.style.transform }; })()";
+  for (const id of ['shirt-ivory', 'sweatshirt-mist']) {
+    wardrobeState = wardrobe.wear(wardrobeState, id);
+    uiState.wardrobe = wardrobeState;
+    broadcastState(true);
+    await wait(250);
+    runDemo('idle');
+    await wait(350);
+    runDemo('stretch');
+    await wait(700);
+    const rigMid = await mainWindow.webContents.executeJavaScript(rigProbe).catch(() => null);
+    await wait(3400);
+    const rigEnd = await mainWindow.webContents.executeJavaScript(rigProbe).catch(() => null);
+    await wait(1000);
+    const rigAgain = await mainWindow.webContents.executeJavaScript(rigProbe).catch(() => null);
+    console.log(`rig live ${id} mid:`, JSON.stringify(rigMid), 'end:', JSON.stringify(rigEnd), 'replay:', JSON.stringify(rigAgain));
+  }
+  wardrobeState = wardrobe.normalizeState({ mode: 'weekly' });
+  uiState.wardrobe = wardrobeState;
+  lastDayKey = wardrobe.dayKey(new Date());
+
   runDemo('bio');
   await wait(900);
   await snapMain('pet-bio.png');

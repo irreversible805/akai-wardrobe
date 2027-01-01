@@ -156,6 +156,35 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
   filter: drop-shadow(0 10px 10px rgba(40, 30, 20, 0.12));
 }
 .pet-img.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+/* ---------- 骨骼剪纸（伸懒腰，rig.js 驱动） ---------- */
+.pose-rig {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 10px rgba(40, 30, 20, 0.12));
+  will-change: opacity;
+}
+.rig-sway, .rig-body { position: absolute; inset: 0; will-change: transform; }
+.rig-part {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+.pet-wrap.rig-on .pet-breathe { animation: none; }
+.pet-wrap.rig-on .pet-img { opacity: calc(1 - var(--rig-op, 0)); transition: none; }
+/* 大动作期间先收起气泡（举手的区域正好在气泡后面），播完回来 */
+body.rig-on .bubble { opacity: 0 !important; pointer-events: none; }
 .pet-wrap[data-mood="sleep"] .pet-breathe { animation: breathe 7s ease-in-out infinite; }
 .pet-wrap[data-scene="desk"] .pet-img,
 .pet-wrap[data-scene="eat"] .pet-img { width: 418px; height: auto; }

@@ -22,7 +22,7 @@
 
 ### 与视频动画版的差异
 
-老版专注读书 / 吃饭 / 睡觉 / 捏睛明穴等是独立视频片段；移植版保留**坐姿书桌场景**：专注读书与捏睛明穴时换成「坐在书桌前读书」的坐姿立绘（七套各一张 `<id>-desk.png`，暖罩台灯 + 兰花 + 书堆 + 马克杯，书桌固定裁切统一对齐，换装时书桌不跳动，底边锚定微缩放），并配气泡文字与拟音。进食 / 饮水时换成「坐在书桌前吃这份食物」的坐姿场景（`<id>-<食物clip>.png`，同一套书桌与裁切，配进食微动；十六样吃喝全部备齐，缺图时自动回退站姿）。其余状态（走路、休息、伸懒腰、睡觉等）为**站姿立绘 + 微动（呼吸、轻晃、回弹）+ 气泡文字**，睡姿时呼吸放慢；床铺场景画面不再单独出现，功能与台词不变。
+老版专注读书 / 吃饭 / 睡觉 / 捏睛明穴等是独立视频片段；移植版保留**坐姿书桌场景**：专注读书与捏睛明穴时换成「坐在书桌前读书」的坐姿立绘（七套各一张 `<id>-desk.png`，暖罩台灯 + 兰花 + 书堆 + 马克杯，书桌固定裁切统一对齐，换装时书桌不跳动，底边锚定微缩放），并配气泡文字与拟音。进食 / 饮水时换成「坐在书桌前吃这份食物」的坐姿场景（`<id>-<食物clip>.png`，同一套书桌与裁切，配进食微动；十六样吃喝全部备齐，缺图时自动回退站姿）。其余状态（走路、休息、睡觉等）为**站姿立绘 + 微动（呼吸、轻晃、回弹）+ 气泡文字**，睡姿时呼吸放慢；床铺场景画面不再单独出现，功能与台词不变。**伸懒腰**是七套各一套的**骨骼剪纸动画**：关键帧来自各套举臂舒展图，切成躯干 + 左右整条袖子三片，运行时袖子绕肩点旋转（上扬回弹 → 再向上顶 → 保持微颤 → 卸力下落），躯干绕脚底纵向舒展，与站姿立绘交叉淡入对位。
 
 ## 互动
 
@@ -51,7 +51,7 @@
 ```bash
 npm install
 npm start        # 启动桌宠（右下角）
-npm test         # 全部纯逻辑单测（98 项）
+npm test         # 全部纯逻辑单测（103 项）
 ```
 
 素材与截图：
@@ -60,8 +60,9 @@ npm test         # 全部纯逻辑单测（98 项）
 npm run standees                       # 站姿绿幕立绘 → 抠像 → 裁边 → 统一人物高 760 + 四周留边 12 入库
 npm run desks                          # 坐姿书桌绿幕场景 → 抠像（含台灯暖光还原）→ 固定裁切对齐 → 560x560 画布入库
 npm run eats                           # 进食场景绿幕图（assets/raw/eats/<clip>/<id>.png）→ 同套抠像裁切 → outfits/<id>-<clip>.png
+npm run rig                            # 伸懒腰骨骼剪纸：七套关键帧抠像对齐 → 按 scripts/rig-outfits.json 切部件 → assets/outfits/rig/ + rig-data.js
 npm run sheet                          # 七套站姿 + 七套坐姿书桌横排对比图，以及已有进食场景的 shots/eats-<clip>-sheet.png
-npx electron . --shot shots            # 截图模式：宠物窗各状态 + 七套坐姿 + 七套进食（eatBowl）+ 各面板 + 护盾 + 衣柜
+npx electron . --shot shots            # 截图模式：宠物窗各状态 + 七套坐姿 + 七套进食（eatBowl）+ 伸懒腰定格（时间线关键帧 + 七套各一张）+ 各面板 + 护盾 + 衣柜
 npx electron . --demo=<场景>           # 演示场景（idle/dock/desk/warn/sleep/bio/shield/setup…），userData 走临时目录
 ```
 
@@ -92,22 +93,27 @@ src/renderer/
   guide.html guide.css guide.js       「指个位置」引导层
   wardrobe.html wardrobe.css wardrobe.js  独立衣柜面板
   hotspots.js qrcode.js               热区与二维码
+  rig.js rig-data.js                  伸懒腰骨骼剪纸时间线与各套部件/枢轴数据（rig-data.js 由 process-rig 生成）
   assets/outfits/<id>.png             七套归一化站姿透明立绘
   assets/outfits/<id>-desk.png        七套坐姿书桌场景（统一 560x560 画布、对齐）
   assets/outfits/<id>-<clip>.png      进食场景（同一裁切对齐；clip 为食物动画名，如 eatBowl）
+  assets/outfits/rig/<id>/stretch-{base,arm-l,arm-r}.png  七套伸懒腰剪纸部件（520x883，卫衣 520x894）
   assets/tray.png icon.png            托盘与应用图标
 assets/raw/outfits/*.png              ImageGen 原始绿幕站姿立绘
 assets/raw/desks/*.png                ImageGen 原始绿幕坐姿书桌场景（ref/ 为合成参考图）
 assets/raw/eats/<clip>/<id>.png        ImageGen 原始绿幕进食场景（eat-ref/ 为老版姿势参考帧）
+assets/raw/rig/<id>-stretch.png       ImageGen 原始绿幕伸懒腰关键帧（1024x1792）
 scripts/process-standees.js           站姿绿幕抠像 + 归一化
 scripts/process-desks.js              坐姿书桌绿幕抠像（台灯暖光还原）+ 固定裁切对齐
 scripts/process-eats.js               进食场景抠像（复用 process-desks 的抠像与裁切）
+scripts/process-rig.js                伸懒腰抠像对齐 + 手臂多边形切部件 + 生成 rig-data.js
+scripts/rig-outfits.json              七套伸懒腰的缩放/锚点/臂枢轴/切割多边形配置
 scripts/contact-sheet.js              站姿、坐姿与进食场景对比图
 scripts/package.js                    打包（@electron/packager → release/）
 build/icon.ico                        应用图标（由 icon.png 多尺寸合成）
 phone-app/build/xiaoq-phone.apk       手机端「阿楷专注」（沿用老版安装包）
 shots/                                截图
-test/                                 单测（98 项）
+test/                                 单测（103 项）
 LICENSE                               MIT
 ```
 
